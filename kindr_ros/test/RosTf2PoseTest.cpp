@@ -40,7 +40,7 @@
 #include "kindr_ros/RosTf2Pose.hpp"
 
 // ROS
-#include <tf2/LinearMath/Transform.h>
+#include <tf2/LinearMath/Transform.hpp>
 
 TEST(RosTf2PoseEigen, convertFromRosTf) {
   const kindr::RotationQuaternionD referenceQuaternion(0.949, 0.133, 0.169, 0.2305);

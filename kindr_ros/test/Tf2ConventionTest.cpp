@@ -8,9 +8,9 @@
 #ifdef ROS2_BUILD
 
 #include <gtest/gtest.h>
-#include <tf2/LinearMath/Matrix3x3.h>
-#include <tf2/LinearMath/Quaternion.h>
-#include <tf2/LinearMath/Vector3.h>
+#include <tf2/LinearMath/Matrix3x3.hpp>
+#include <tf2/LinearMath/Quaternion.hpp>
+#include <tf2/LinearMath/Vector3.hpp>
 #include <kindr/Core>
 #include <kindr/rotations/gtest_rotations.hpp>
 

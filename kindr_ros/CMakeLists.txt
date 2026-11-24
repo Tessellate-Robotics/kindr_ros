@@ -89,6 +89,12 @@ find_package(ament_cmake REQUIRED)
 foreach(PKG IN LISTS PACKAGE_DEPENDENCIES)
   find_package(${PKG} REQUIRED)
 endforeach()
+set(PACKAGE_TARGETS
+  Eigen3::Eigen
+  geometry_msgs::geometry_msgs
+  kindr::kindr
+  tf2::tf2
+)
 
 ###########
 ## Build ##
@@ -102,8 +108,8 @@ target_include_directories(${PROJECT_NAME}
     $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
     ${EIGEN3_INCLUDE_DIR}
 )
-ament_target_dependencies(${PROJECT_NAME} INTERFACE
-  ${PACKAGE_DEPENDENCIES}
+target_link_libraries(${PROJECT_NAME} INTERFACE
+  ${PACKAGE_TARGETS}
 )
 
 #############
@@ -141,8 +147,8 @@ if(BUILD_TESTING)
   target_link_libraries(test_${PROJECT_NAME}
     ${PROJECT_NAME}
   )
-  ament_target_dependencies(test_${PROJECT_NAME}
-    ${PACKAGE_DEPENDENCIES}
+  target_link_libraries(test_${PROJECT_NAME}
+    ${PACKAGE_TARGETS}
   )
 
   find_package(cmake_code_coverage QUIET)

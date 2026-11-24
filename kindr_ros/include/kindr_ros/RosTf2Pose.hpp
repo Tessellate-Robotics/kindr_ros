@@ -34,7 +34,7 @@
 #include <kindr/Core>
 
 // ros
-#include <tf2/LinearMath/Transform.h>
+#include <tf2/LinearMath/Transform.hpp>
 
 namespace kindr_ros {
 
